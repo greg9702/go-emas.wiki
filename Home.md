@@ -46,5 +46,5 @@ It calculates fitness corresponding to a particular solution. Worth mentioning i
 
 ## Randomizer
 
-This is a general component that publishes a method `RandInt()` that returns a random integer from the range passed as argument.
+This is a general component that publishes a method `RandInt()` that returns a random integer from the range passed as argument. This component is used in many other components like `Envionment` (to obtain random agent with a given tag) or Agent (to obtain solution delta between parent and child). Depending on implementations of another components, this component can be used practically everywhere. It is implemented as singleton.
 

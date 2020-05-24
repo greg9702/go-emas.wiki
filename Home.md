@@ -12,6 +12,7 @@ This component models an environment that agents can communicate with. `Environm
 * Agents tag themselves
 * Agents execute their actions
 * Stop condition is checked
+
 The environment manages only a general flow and decides, which phase of algorithm should currently be performed. This allows agents to be autonomous and independent. They only communicate with environment to inform about agent's death or birth. They can do this using callbacks (`DeleteFromPopulation`, `AddToPopulation`) they receive from the environment. They can also obtain a random agent from environment, calling `GetAgentByTag`. This callback returns a random agent which is going to perform specified action.
 
 ## PopulationFactory
@@ -26,11 +27,11 @@ Its method `Stop` returns boolean that indicates whether the algorithm should al
 
 Agent models behaviour of a single, independent actor from the evolutionary algorithm. Each agent has its own `ID`. `Solution` models a genotype of an agent and remains constant during whole agent's life. `Energy` shows vital forces of agent. It is passed to `TagCalculator` which returns, which action should agent perform, depending on the value of `Energy`.
 Agent can perform 3 types of actions:
-* Death
-* Reproduction
-* Fight
+* `Death`
+* `Reproduction`
+* `Fight`
 
-Each action (except Death, which only removes agent from the population) can change the value of agent's energy. When agent reproduces, it looses some energy, which is given to its child. When agents fight, one of them looses a portion of energy, which is transferred to its rival. Operations like Death or obtaining rival are possible thank to callbacks from the `Environment` described above.
+Each action (except `Death`, which only removes agent from the population) can change the value of agent's energy. When agent reproduces, it looses some energy, which is given to its child. When agents fight, one of them looses a portion of energy, which is transferred to its rival. Operations like `Death` or obtaining rival are possible thank to callbacks from the `Environment` described above.
 
 ## Comparator
 
@@ -46,5 +47,5 @@ It calculates fitness corresponding to a particular solution. Worth mentioning i
 
 ## Randomizer
 
-This is a general component that publishes a method `RandInt()` that returns a random integer from the range passed as argument. This component is used in many other components like `Envionment` (to obtain random agent with a given tag) or Agent (to obtain solution delta between parent and child). Depending on implementations of another components, this component can be used practically everywhere. It is implemented as singleton.
+This is a general component that publishes a method `RandInt()` that returns a random integer from the range passed as argument. This component is used in many other components like `Envionment` (to obtain random agent with a given tag) or `Agent` (to obtain solution delta between parent and child). Depending on implementations of another components, this component can be used practically everywhere. It is implemented as a singleton.
 

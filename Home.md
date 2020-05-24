@@ -18,6 +18,10 @@ The environment manages only a general flow and decides, which phase of algorith
 
 It publishes a method `CreatePopulation` which returns agents in number given as argument.
 
+## Stopper
+
+Its method `Stop` returns boolean that indicates whether the algorithm should already stop. Different implementations of `Stopper` can model different stop conditions.
+
 ## Agent
 
 Agent models behaviour of a single, independent actor from the evolutionary algorithm. Each agent has its own `ID`. `Solution` models a genotype of an agent and remains constant during whole agent's life. `Energy` shows vital forces of agent. It is passed to `TagCalculator` which returns, which action should agent perform, depending on the value of `Energy`.

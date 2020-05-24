@@ -14,6 +14,10 @@ This component models an environment that agents can communicate with. `Environm
 * Stop condition is checked
 The environment manages only a general flow and decides, which phase of algorithm should currently be performed. This allows agents to be autonomous and independent. They only communicate with environment to inform about agent's death or birth. They can do this using callbacks (`DeleteFromPopulation`, `AddToPopulation`) they receive from the environment. They can also obtain a random agent from environment, calling `GetAgentByTag`. This callback returns a random agent which is going to perform specified action.
 
+## PopulationFactory
+
+It publishes a method `CreatePopulation` which returns agents in number given as argument.
+
 ## Agent
 
 Agent models behaviour of a single, independent actor from the evolutionary algorithm. Each agent has its own `ID`. `Solution` models a genotype of an agent and remains constant during whole agent's life. `Energy` shows vital forces of agent. It is passed to `TagCalculator` which returns, which action should agent perform, depending on the value of `Energy`.
@@ -35,3 +39,4 @@ It calculates fitness corresponding to a particular solution. Worth mentioning i
 ## TagCalculator
 
 `TagCalculator` is a tool that returns an action tag corresponding to agent's energy. It is fully deterministic, which action should agent perform. Agents with high energy should reproduce, because it means that their solution fits well to the problem. Other agents should fight to decide, which of them is better. Agents without energy should die, because their solution is worse than this of competitors.
+

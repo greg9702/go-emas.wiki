@@ -44,3 +44,7 @@ It calculates fitness corresponding to a particular solution. Worth mentioning i
 
 `TagCalculator` is a tool that returns an action tag corresponding to agent's energy. It is fully deterministic, which action should agent perform. Agents with high energy should reproduce, because it means that their solution fits well to the problem. Other agents should fight to decide, which of them is better. Agents without energy should die, because their solution is worse than this of competitors.
 
+## Randomizer
+
+This is a general component that publishes a method `RandInt()` that returns a random integer from the range passed as argument.
+

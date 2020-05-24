@@ -27,3 +27,11 @@ Each action (except Death, which only removes agent from the population) can cha
 ## Comparator
 
 It publishes a method `Compare` which takes two agents and returns boolean indicating which agent has a better solution. The solution is better, when it corresponds to higher fitness. Computing fitness is a job of `FitnessCalculator`.
+
+## FitnessCalculator
+
+It calculates fitness corresponding to a particular solution. Worth mentioning is that the type of solution can vary between implementations - typically it is an array. To achieve flexibility in choosing solution's type, it is defined as custom type. 
+
+## TagCalculator
+
+`TagCalculator` is a tool that returns an action tag corresponding to agent's energy. It is fully deterministic, which action should agent perform. Agents with high energy should reproduce, because it means that their solution fits well to the problem. Other agents should fight to decide, which of them is better. Agents without energy should die, because their solution is worse than this of competitors.

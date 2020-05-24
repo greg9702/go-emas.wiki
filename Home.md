@@ -23,3 +23,7 @@ Agent can perform 3 types of actions:
 * Fight
 
 Each action (except Death, which only removes agent from the population) can change the value of agent's energy. When agent reproduces, it looses some energy, which is given to its child. When agents fight, one of them looses a portion of energy, which is transferred to its rival. Operations like Death or obtaining rival are possible thank to callbacks from the `Environment` described above.
+
+## Comparator
+
+It publishes a method `Compare` which takes two agents and returns boolean indicating which agent has a better solution. The solution is better, when it corresponds to higher fitness. Computing fitness is a job of `FitnessCalculator`.

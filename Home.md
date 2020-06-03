@@ -96,11 +96,10 @@ As we can see, this method quite fast was reaching 2/3 of ones bits. Used _Alfa_
 
 |    Mutation method type    | Reached number of ones | Number of iterations |
 |:--------------------------:|:----------------------:|:--------------------:|
-|  1 bit toggle per mutation |           29           |          250         |
-| 15 bit toggle per mutation |           25           |         1000         |
-|  5 bit toggle per mutation |           27           |         1000         |
-|    Using Alfa parameter    |           29           |          180         |
-
+|  1 bit toggle per mutation |           29           |         ~250         |
+| 15 bit toggle per mutation |           25           |         1000+        |
+|  5 bit toggle per mutation |           27           |         1000+        |
+|    Using Alfa parameter    |           29           |         ~180         |
 
 
 

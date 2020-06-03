@@ -6,6 +6,8 @@ https://github.com/ParaPhraseAGH/erlang-emas. There can be found a general descr
 
 Our implementation is written in Go. To make the system flexible, we divided it into components that can be  easily replaced. This wiki briefly describes each component.
 
+# Main components
+
 ## Environment
 
 This component models an environment that agents can communicate with. `Environment` component initializes the population, calling method from `PopulationFactory`. Next, a loop is started. Each iteration can be divided into three phases:

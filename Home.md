@@ -56,4 +56,39 @@ This is a general component that publishes a method `RandInt()` that returns a r
 
 First attempt was performed using _IntSolution_ and _LinearFitnessCalculator_ components. As stopper component used _IterationBasedStopper_ and set to 100 iterations.
 
+All attempts were performed on 4 agents.
+
+![Alt Text](https://i.imgur.com/q2hL54s.png)
+
+The graph shows the best solution value for each iteration. As expected, in general solution value keeps growing over time. The relation between max solution value and iterations is not linear. That is due to mutation method used, which in this case is solution +/- random value from 0 to solution * learning rate. As solution value increases, interval also increases. In presented example learning rate was quite big 0.5.
+
+---
+
+Next performed series of experiments for components _BitSetSolution_ and _CalculateFitness_. For all attempts vectors of length 30 were used. As stopper component _TopFitnessBasedStopper_ was used with stop value set to 28. (What mean, that program would stop when there will be 29 ones in a vector). Main point of this experiments was to show how different mutation types can affect the results. All plots below show most number of ones in a vectors for each iteration.
+
+For chart readability, the experiments were aborted if the condition was not satisfied after many iterations.
+
+First attempts were performed for mutation, which toggled only one random value from vector. 
+
+![Alt Text](https://i.imgur.com/U4kgXdn.png)
+
+As we can see, at the beginning value of solution was rising slowly but linearly. Then, when in vectors were more ones than zeros, the speed of solution increase slightly decreased. The final condition was met around 250 iterations.
+
+Next attempts were performed for mutation, which toggled 15 bits at every mutation. (`learningRate * BitSetLength`, where learningRate was set to 0.5)
+
+![Alt Text](https://i.imgur.com/krLAtlg.png)
+
+As we can see, this approach very fast reached 2/3 bits in vector as value one. That is because many elements were toggled at every attempt. But after reaching this level speed of solution increase drastically decreased. That is because in every step half of bits were toggled, which lead to toggling ones to zeros, which was generating worse solutions too often. After 1000+ iterations this method was not able to meet the condition.
+
+Next attempts were performed for mutation method, very similar as previous one, but only 5 bits were toggled each mutation. 
+
+![Alt Text](https://i.imgur.com/5CRbKeS.png)
+
+As we can see, this approach as the previous one reached ~20 correct bits. But it faced the same problem - the speed of the number of ones in a vector decreased. It still was gaining closer to correct expected value as the previous method, but it was not able to reach it after 1000+ iterations.  
+
+Last attempts were performed for hybrid method of the methods from the first method and following ones. There were used _alfa_ paremeter which wa 
+
+
+
+
 

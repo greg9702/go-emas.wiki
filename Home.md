@@ -51,3 +51,9 @@ It calculates fitness corresponding to a particular solution. Worth mentioning i
 
 This is a general component that publishes a method `RandInt()` that returns a random integer from the range passed as argument. This component is used in many other components like `Envionment` (to obtain random agent with a given tag) or `Agent` (to obtain solution delta between parent and child). Depending on implementations of another components, this component can be used practically everywhere. It is implemented as a singleton.
 
+
+# Results
+
+First attempt was performed using _IntSolution_ and _LinearFitnessCalculator_ components. As stopper component used _IterationBasedStopper_ and set to 100 iterations.
+
+

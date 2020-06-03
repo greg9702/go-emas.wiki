@@ -60,7 +60,7 @@ All attempts were performed on 4 agents.
 
 ![Alt Text](https://i.imgur.com/q2hL54s.png)
 
-The graph shows the best solution value for each iteration. As expected, in general solution value keeps growing over time. The relation between max solution value and iterations is not linear. That is due to mutation method used, which in this case is solution +/- random value from 0 to solution * learning rate. As solution value increases, interval also increases. In presented example learning rate was quite big 0.5.
+The graph shows the best solution value for each iteration. As expected, in general solution value keeps growing over time. The relation between max solution value and iterations is not linear. That is due to mutation method used, which in this case is solution +/- random value from 0 to `solution * MutationRate`. As solution value increases, interval also increases. In presented example MutationRate was quite big 0.5.
 
 ---
 
@@ -74,7 +74,7 @@ First attempts were performed for mutation, which toggled only one random value 
 
 As we can see, at the beginning value of solution was rising slowly but linearly. Then, when in vectors were more ones than zeros, the speed of solution increase slightly decreased. The final condition was met around 250 iterations.
 
-Next attempts were performed for mutation, which toggled 15 bits at every mutation. (`learningRate * BitSetLength`, where learningRate was set to 0.5)
+Next attempts were performed for mutation, which toggled 15 bits at every mutation. (`MutationRate * BitSetLength`, where MutationRate was set to 0.5)
 
 ![Alt Text](https://i.imgur.com/krLAtlg.png)
 
@@ -86,8 +86,20 @@ Next attempts were performed for mutation method, very similar as previous one, 
 
 As we can see, this approach as the previous one reached ~20 correct bits. But it faced the same problem - the speed of the number of ones in a vector decreased. It still was gaining closer to correct expected value as the previous method, but it was not able to reach it after 1000+ iterations.  
 
-Last attempts were performed for hybrid method of the methods from the first method and following ones. There were used _alfa_ paremeter which wa 
+Last attempts were performed for hybrid method of the methods from the first method and following ones. There were used _Alfa_ paremeter which was used to adjust number of bits toggled in every iteration. General formula for number of bits toggled every iteration was `MutationRate * BitSetLength * Alfa`, where MutationRate was set to 0.5 and Alfa was set to 0.9. Each iteration Alfa was decreased by 0.01. (Number of toggles could not be less than 1)
 
+![Alt Text](https://i.imgur.com/JLujWXB.png)
+
+As we can see, this method quite fast was reaching 2/3 of ones bits. Used _Alfa_ parameter allowed to keep reasonable speed of solution grow in later phases. 
+
+### Summary for BitSet mutation methods
+
+|    Mutation method type    | Reached number of ones | Number of iterations |
+|:--------------------------:|:----------------------:|:--------------------:|
+|  1 bit toggle per mutation |           29           |          250         |
+| 15 bit toggle per mutation |           25           |         1000         |
+|  5 bit toggle per mutation |           27           |         1000         |
+|    Using Alfa parameter    |           29           |          180         |
 
 
 

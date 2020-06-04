@@ -1,4 +1,4 @@
-# Welcome to the go-emas wiki!
+# __Welcome to the go-emas wiki!__
 This project aims in delivering an optimization system that takes benefits from parallelism.
 
 The project was inspired by:
@@ -6,14 +6,14 @@ https://github.com/ParaPhraseAGH/erlang-emas. There can be found a general descr
 
 Our implementation is written in Go. To make the system flexible, we divided it into components that can be  easily replaced. This wiki briefly describes each component.
 
-# Main components
+# __Main components and implementations__
 
 ## Environment
 
 This component models an environment that agents can communicate with. `Environment` component initializes the population, calling method from `PopulationFactory`. Next, a loop is started. Each iteration can be divided into three phases:
-* Agents tag themselves
-* Agents execute their actions
-* Stop condition is checked
+- Agents tag themselves
+- Agents execute their actions
+- Stop condition is checked
 
 The environment manages only a general flow and decides, which phase of algorithm should currently be performed. This allows agents to be autonomous and independent. They only communicate with environment to inform about agent's death or birth. They can do this using callbacks (`DeleteFromPopulation`, `AddToPopulation`) they receive from the environment. They can also obtain a random agent from environment, calling `GetAgentByTag`. This callback returns a random agent which is going to perform specified action.
 
@@ -25,13 +25,18 @@ It publishes a method `CreatePopulation` which returns agents in number given as
 
 Its method `Stop` returns boolean that indicates whether the algorithm should already stop. Different implementations of `Stopper` can model different stop conditions.
 
+---
+
+- `IterationBasedStopper` - this stopper check if program performed specified number of iterations, if condition is meet
+- `TopFitnessBasedStopper` - this stopper check accuracy of the best acquired solution in every iteration. If the best solution reach specified level, it ends program execution.
+
 ## Agent
 
 Agent models behaviour of a single, independent actor from the evolutionary algorithm. Each agent has its own `ID`. `Solution` models a genotype of an agent and remains constant during whole agent's life. `Energy` shows vital forces of agent. It is passed to `TagCalculator` which returns, which action should agent perform, depending on the value of `Energy`.
 Agent can perform 3 types of actions:
-* `Death`
-* `Reproduction`
-* `Fight`
+- `Death`
+- `Reproduction`
+- `Fight`
 
 Each action (except `Death`, which only removes agent from the population) can change the value of agent's energy. When agent reproduces, it looses some energy, which is given to its child. When agents fight, one of them looses a portion of energy, which is transferred to its rival. Operations like `Death` or obtaining rival are possible thank to callbacks from the `Environment` described above.
 
@@ -41,7 +46,13 @@ It publishes a method `Compare` which takes two agents and returns boolean indic
 
 ## FitnessCalculator
 
-It calculates fitness corresponding to a particular solution. Worth mentioning is that the type of solution can vary between implementations - typically it is an array. To achieve flexibility in choosing solution's type, it is defined as custom type. 
+It calculates fitness corresponding to a particular solution. Worth mentioning is that the type of solution can vary between implementations - typically it is an array. To achieve flexibility in choosing solution's type, it is defined as custom type.
+
+---
+
+- `NewLinearFitnessCalculator` - TODO
+- `BitSetFitnessCalculator` - TODO
+- `NewDejong1FitnessCalculator` - TODO
 
 ## TagCalculator
 
@@ -68,11 +79,11 @@ Next performed series of experiments for components _BitSetSolution_ and _Calcul
 
 For chart readability, the experiments were aborted if the condition was not satisfied after many iterations.
 
-First attempts were performed for mutation, which toggled only one random value from vector. 
+First attempts were performed for mutation, which toggled only one random value from vector.
 
 ![Alt Text](https://i.imgur.com/U4kgXdn.png)
 
-As we can see, at the beginning value of solution was rising slowly but linearly. Then, when in vectors were more ones than zeros, the speed of solution increase slightly decreased. The final condition was met around 250 iterations.
+As we can see, at the beginning value of solution was rising slowly but linearly. Then, when in vectors were more ones than zeros, the speed of solution increase slightly decreased. The final condition was meet around 250 iterations.
 
 Next attempts were performed for mutation, which toggled 15 bits at every mutation. (`MutationRate * BitSetLength`, where MutationRate was set to 0.5)
 
@@ -80,17 +91,17 @@ Next attempts were performed for mutation, which toggled 15 bits at every mutati
 
 As we can see, this approach very fast reached 2/3 bits in vector as value one. That is because many elements were toggled at every attempt. But after reaching this level speed of solution increase drastically decreased. That is because in every step half of bits were toggled, which lead to toggling ones to zeros, which was generating worse solutions too often. After 1000+ iterations this method was not able to meet the condition.
 
-Next attempts were performed for mutation method, very similar as previous one, but only 5 bits were toggled each mutation. 
+Next attempts were performed for mutation method, very similar as previous one, but only 5 bits were toggled each mutation.
 
 ![Alt Text](https://i.imgur.com/5CRbKeS.png)
 
-As we can see, this approach as the previous one reached ~20 correct bits. But it faced the same problem - the speed of the number of ones in a vector decreased. It still was gaining closer to correct expected value as the previous method, but it was not able to reach it after 1000+ iterations.  
+As we can see, this approach as the previous one reached ~20 correct bits. But it faced the same problem - the speed of the number of ones in a vector decreased. It still was gaining closer to correct expected value as the previous method, but it was not able to reach it after 1000+ iterations.
 
 Last attempts were performed for hybrid method of the methods from the first method and following ones. There were used _Alfa_ paremeter which was used to adjust number of bits toggled in every iteration. General formula for number of bits toggled every iteration was `MutationRate * BitSetLength * Alfa`, where MutationRate was set to 0.5 and Alfa was set to 0.9. Each iteration Alfa was decreased by 0.01. (Number of toggles could not be less than 1)
 
 ![Alt Text](https://i.imgur.com/JLujWXB.png)
 
-As we can see, this method quite fast was reaching 2/3 of ones bits. Used _Alfa_ parameter allowed to keep reasonable speed of solution grow in later phases. 
+As we can see, this method quite fast was reaching 2/3 of ones bits. Used _Alfa_ parameter allowed to keep reasonable speed of solution grow in later phases.
 
 ### Summary for BitSet mutation methods
 
@@ -100,6 +111,3 @@ As we can see, this method quite fast was reaching 2/3 of ones bits. Used _Alfa_
 | 15 bit toggle per mutation |           25           |         1000+        |
 |  5 bit toggle per mutation |           27           |         1000+        |
 |    Using Alfa parameter    |           29           |         ~180         |
-
-
-

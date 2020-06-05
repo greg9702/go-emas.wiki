@@ -75,7 +75,7 @@ The graph shows the best solution value for each iteration. As expected, in gene
 
 ---
 
-Next performed series of experiments for components _BitSetSolution_ and _CalculateFitness_. For all attempts vectors of length 30 were used. As stopper component _TopFitnessBasedStopper_ was used with stop value set to 28. (What mean, that program would stop when there will be 29 ones in a vector). Main point of this experiments was to show how different mutation types can affect the results. All plots below show most number of ones in a vectors for each iteration.
+Next performed series of experiments for components _BitSetSolution_ and _BitSetFitnessCalculator_. For all attempts vectors of length 30 were used. As stopper component _TopFitnessBasedStopper_ was used with stop value set to 28. (What mean, that program would stop when there will be 29 ones in a vector). Main point of this experiments was to show how different mutation types can affect the results. All plots below show most number of ones in a vectors for each iteration.
 
 For chart readability, the experiments were aborted if the condition was not satisfied after many iterations.
 
@@ -83,7 +83,7 @@ First attempts were performed for mutation, which toggled only one random value 
 
 ![Alt Text](https://i.imgur.com/U4kgXdn.png)
 
-As we can see, at the beginning value of solution was rising slowly but linearly. Then, when in vectors were more ones than zeros, the speed of solution increase slightly decreased. The final condition was meet around 250 iterations.
+As we can see, at the beginning value of solution was rising slowly but linearly. Then, when in vectors were more ones than zeros, the speed of solution increase slightly decreased. The final condition was met around 250 iterations.
 
 Next attempts were performed for mutation, which toggled 15 bits at every mutation. (`MutationRate * BitSetLength`, where MutationRate was set to 0.5)
 

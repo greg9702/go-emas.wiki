@@ -125,6 +125,6 @@ The visualization above shows how the evolution process with De Jong's optimizat
 
 ---
 
-![Alt Text](https://i.imgur.com/WxMy2lH.gif)
+![Alt Text](https://i.imgur.com/bt0CyiE.gif)
 
 Next visualization mechanism is similar, but we have used Rosenbrock's valley as optimization function. The difference is in `MutationDelta` calculation. In this case we have not used `MutationRate` and make `MutationDelta` relative to original solution. Rather we have made `MutationDelta` a random number from the range +/- `MaxMutationDelta`. Now there are many small iterations (together 911 iterations to reach required 900'000'000 `TopFitnessThreshold` with `MaxMutationDelta` = 50000). We can see that the evolution is not slowing down as in the previous example. On the other hand, the mean progress is rather slow.

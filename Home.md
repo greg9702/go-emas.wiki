@@ -44,6 +44,10 @@ Each action (except `Death`, which only removes agent from the population) can c
 
 It publishes a method `Compare` which takes two agents and returns boolean indicating which agent has a better solution. The solution is better, when it corresponds to higher fitness. Computing fitness is a job of `FitnessCalculator`.
 
+## Solution
+
+This component represents a solution that agent has. There may be different representations of solution (e.g. one integer, array of integers or bitset), so `Solution` is a general interface that requires 2 methods that can be implemented in different ways: `String` and `Mutate`. A particular solution has an internal solution value and implements methods that make it possible to communicate with this value. `String` method makes it possible to read the solution value and `Mutate` method returns a solution that slightly different than the original one.
+
 ## FitnessCalculator
 
 It calculates fitness corresponding to a particular solution. Worth mentioning is that the type of solution can vary between implementations - typically it is an array. To achieve flexibility in choosing solution's type, it is defined as custom type.

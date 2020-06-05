@@ -50,13 +50,12 @@ This component represents a solution that agent has. There may be different repr
 
 ## FitnessCalculator
 
-It calculates fitness corresponding to a particular solution. Worth mentioning is that the type of solution can vary between implementations - typically it is an array. To achieve flexibility in choosing solution's type, it is defined as custom type.
+It calculates fitness corresponding to a particular solution. The type of solution can vary between implementations - see note about `Solution` component. And even if solution is represented in the same way, it is possible to calculate fitness differently. There are many optimization functions that can be implemented and used inside `FitnessCalculator`. At the moment, we have 4 different implementations of `FitnessCalculator`:
 
----
-
-- `NewLinearFitnessCalculator` - TODO
-- `BitSetFitnessCalculator` - TODO
-- `NewDejong1FitnessCalculator` - TODO
+- `LinearFitnessCalculator` - for Solution that is an integer - simply treats solution value as fitness.
+- `BitSetFitnessCalculator` - for Solution that is a bitset - calculates fitness as the number of ones in the bitset.
+- `Dejong1FitnessCalculator` - for Solution that is a pair of floats. Fitness is calculated as the reversed De Jong 1 function. The goal in De Jong optimization is to find the minimum of the function. In our case the goal is to maximize solution - that is the reason to make the De Jong function reversed.
+- `RosenbrockFitnessCalculator` - for Solution that is a pair of floats. Similar to Dejong1FitnessCalculator, but internally uses Rosenbrock optimization function - De Jong function 2.
 
 ## TagCalculator
 

@@ -114,3 +114,17 @@ As we can see, this method quite fast was reaching 2/3 of ones bits. Used _Alfa_
 | 15 bit toggle per mutation |           25           |         1000+        |
 |  5 bit toggle per mutation |           27           |         1000+        |
 |    Using Alfa parameter    |           29           |         ~180         |
+
+---
+
+Next experiments were performed for Solution consisting of 2 integers. We have implemented 2 `FitnessCalculator` classes that model 2 well known optimization functions - De Jong's function 1 and Rosenbrock's valley (De Jong's function 2). The visualizations below show how the population's top fitness is growing. The manifold is a visualization of the optimization function and the black path is showing the best solution in the whole population at the moment.
+
+![Alt Text](https://i.imgur.com/HCVL2oP.gif)
+
+The visualization above shows how the evolution process with De Jong's optimization function 1. We have set `MutationRate` to 0.5. Similarly to the case of bitset, the population learns quicker at the beggining. Later the progress is not so dynamic. The reason is that the `MutationDelta` is relative to the solution value on each axis. So the closer the solution is closer to the optimum value in (0, 0), the lower the `MutationDelta` is. Worth mentioning is, that not every iteration causes top fitness increase - there are some breaks during which nothing happens in the visualization.
+
+---
+
+![Alt Text](https://i.imgur.com/WxMy2lH.gif)
+
+Next visualization mechanism is similar, but we have used Rosenbrock's valley as optimization function. The difference is in `MutationDelta` calculation. In this case we have not used `MutationRate` and make `MutationDelta` relative to original solution. Rather we have made `MutationDelta` a random number from the range +/- `MaxMutationDelta`. Now there are many small iterations (together 911 iterations to reach required 900'000'000 `TopFitnessThreshold` with `MaxMutationDelta` = 50000). We can see that the evolution is not slowing down as in the previous example. On the other hand, the mean progress is rather slow.

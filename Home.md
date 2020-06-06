@@ -65,8 +65,29 @@ It calculates fitness corresponding to a particular solution. The type of soluti
 
 This is a general component that publishes a method `RandInt()` that returns a random integer from the range passed as argument. This component is used in many other components like `Envionment` (to obtain random agent with a given tag) or `Agent` (to obtain solution delta between parent and child). Depending on implementations of another components, this component can be used practically everywhere. It is implemented as a singleton.
 
+# __Code management and code reusability__
 
-# Results
+Go is a new language. Although it borrows ideas from existing languages, it has unusual properties that make effective Go programs different in character from programs written in its relatives. Comparing it to well known existing programming languages Go has very strictly defined conventions of naming, formatting, program construction, and so on. In the results programs are easy for other Go programmers to understand.
+
+Formatting issues are the most contentious but the least consequential. In Go the machine take care of most formatting issues. The `gofmt` program (also available as go fmt, which operates at the package level rather than source file level) reads a Go program and emits the source in a standard style of indentation and vertical alignment, retaining and if necessary reformatting comments.
+
+Names are as important in Go as in any other language. They even have semantic effect: the visibility of a name outside a package is determined by whether its first character is upper case.
+
+Go programs are organized into packages. A package is a collection of source files in the same directory that are compiled together. Functions, types, variables, and constants defined in one source file are visible to all other source files within the same package. All packages and modules are kept in one place in a system under $GOPATH variable which is by default `$home/go`. This allow for easy access and management of existing packages and modules in a system and its versioning.
+
+A repository contains one or more modules. A module is a collection of related Go packages that are released together. A Go repository typically contains only one module, located at the root of the repository.
+
+This approach allows for code reusability in very easy way.
+
+For example current project is built as one module named `github.com/greg9702/go-emas`.
+
+If someone would like to use any package of this module he has to get this module into his system using <br>
+`go get github.com/greg9702/go-emas` and at this point module is ready to use. <br>
+At this point any package can be used using `import github.com/greg9702/go-emas/pkg/<package_name>` statement in code. As mentioned above, all functions, variables and structs starting with capital letter can be used.
+
+In our project all components are organized as separate packages. Our goal was to keep as many modules independent from others and make it general purpose packages, to achieve the highest code reusability. Of course it was not possible for all components. Examples for this case are `Agent` and `Environment` which depend on many other packages and that is why should be threated as this project related packages.
+
+# __Results__
 
 First attempt was performed using _IntSolution_ and _LinearFitnessCalculator_ components. As stopper component used _IterationBasedStopper_ and set to 100 iterations.
 

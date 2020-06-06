@@ -81,8 +81,7 @@ This approach allows for code reusability in very easy way.
 
 For example current project is built as one module named `github.com/greg9702/go-emas`.
 
-If someone would like to use any package of this module he has to get this module into his system using <br>
-`go get github.com/greg9702/go-emas` and at this point module is ready to use. <br>
+If someone would like to use any package of this module he has to get this module into his system using `go get github.com/greg9702/go-emas` and at this point module is ready to use. <br>
 At this point any package can be used using `import github.com/greg9702/go-emas/pkg/<package_name>` statement in code. As mentioned above, all functions, variables and structs starting with capital letter can be used.
 
 In our project all components are organized as separate packages. Our goal was to keep as many modules independent from others and make it general purpose packages, to achieve the highest code reusability. Of course it was not possible for all components. Examples for this case are `Agent` and `Environment` which depend on many other packages and that is why should be threated as this project related packages.

@@ -10,12 +10,12 @@ Our implementation is written in Go. To make the system flexible, we divided it 
 
 ## Environment
 
-This component models an environment that agents can communicate with. `Environment` component initializes the population, calling method from `PopulationFactory`. Next, a loop is started. Each iteration can be divided into three phases:
+This component models an environment that agents can communicate with. `Environment` component initializes the population, calling method from `PopulationFactory`. Next, a loop is started. In each iteration we can distinguish three phases:
 - Agents tag themselves
 - Agents execute their actions
 - Stop condition is checked
 
-The environment manages only a general flow and decides, which phase of algorithm should currently be performed. This allows agents to be autonomous and independent. They only communicate with environment to inform about agent's death or birth. They can do this using callbacks (`DeleteFromPopulation`, `AddToPopulation`) they receive from the environment. They can also obtain a random agent from environment, calling `GetAgentByTag`. This callback returns a random agent which is going to perform specified action.
+The environment manages only a general flow and decides, which phase of algorithm should currently be performed. This allows agents to be autonomous and independent. They only communicate with environment to inform about agent's death or birth. They can do this using callbacks (`DeleteFromPopulation`, `AddToPopulation`) they receive from the environment. They can also obtain a random agent from environment, calling `GetAgentByTag`. This callback returns a random agent which is going to perform a specified action.
 
 ## PopulationFactory
 
@@ -27,8 +27,8 @@ Its method `Stop` returns boolean that indicates whether the algorithm should al
 
 ---
 
-- `IterationBasedStopper` - this stopper check if program performed specified number of iterations, if condition is meet
-- `TopFitnessBasedStopper` - this stopper check accuracy of the best acquired solution in every iteration. If the best solution reach specified level, it ends program execution.
+- `IterationBasedStopper` - this stopper checks if program performed specified number of iterations. If the condition is met, the `Stop` method returns true.
+- `TopFitnessBasedStopper` - this stopper checks accuracy of the best acquired solution in every iteration. If the best solution reaches specified level, it ends program execution.
 
 ## Agent
 
@@ -63,7 +63,7 @@ It calculates fitness corresponding to a particular solution. The type of soluti
 
 ## Randomizer
 
-This is a general component that publishes a method `RandInt()` that returns a random integer from the range passed as argument. This component is used in many other components like `Envionment` (to obtain random agent with a given tag) or `Agent` (to obtain solution delta between parent and child). Depending on implementations of another components, this component can be used practically everywhere. It is implemented as a singleton.
+This is a general component that publishes methods `RandInt()` and `RandFloat64()` that return a random number from the range passed as argument. This component is used in many other components like `Envionment` (to obtain random agent with a given tag) or `Agent` (to obtain solution delta between parent and child). Depending on implementations of another components, this component can be used practically everywhere. It is implemented as a singleton.
 
 # __Code management and code reusability__
 
